@@ -5,9 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>ランダムメンバー表示</title>
   <script>
-    // 1. 抽選対象のWikipediaカテゴリ一覧（現役・脱退・退所メンバーすべて含む）
     const categories = [
-      // 歴代デビュー組・グループ（脱退・退所メンバーも各グループカテゴリに含まれる）
       "ジャニーズのメンバー",
       "フォーリーブスのメンバー",
       "シブがき隊のメンバー",
@@ -35,7 +33,6 @@
       "Travis_Japanのメンバー",
       "Aぇ!_groupのメンバー",
       "ふぉ〜ゆ〜のメンバー",
-      // ジュニア・関西ジュニア（現役・ユニット所属者中心）
       "ジャニーズJr.",
       "関西ジャニーズJr.",
       "HiHi_Jetsのメンバー",
@@ -49,7 +46,6 @@
       "AmBitiousのメンバー"
     ];
 
-    // 2. 上記のグループカテゴリに一切属していない純粋なソロデビュー・俳優組のみ
     const soloMembers = [
       "郷ひろみ", "川崎麻世", "田原俊彦", "近藤真彦", "野村義男",
       "生田斗真", "風間俊介", "長谷川純", "屋良朝幸", "浜中文一",
@@ -57,7 +53,6 @@
       "室龍太", "今江大地", "松本幸大", "冨岡健翔", "野澤祐樹"
     ];
 
-    // 3. グループ名や一覧ページなど、個人ページ以外を弾くための除外ワード
     const excludeWords = [
       "一覧", "ディスコグラフィ", "作品", "公演", "コンサート",
       "SMAP", "TOKIO", "V6", "KinKi Kids", "嵐", "タッキー&翼",
@@ -72,11 +67,9 @@
 
     async function jumpRandom() {
       try {
-        // カテゴリをランダムに4つピックアップ
         const shuffledCats = [...categories].sort(() => 0.5 - Math.random()).slice(0, 4);
         let pool = [];
 
-        // 選んだカテゴリのメンバーを取得
         await Promise.all(shuffledCats.map(async (cat) => {
           const apiUrl = `https://wikipedia.org{encodeURIComponent(cat)}&cmnamespace=0&cmlimit=500&format=json&origin=*`;
           const res = await fetch(apiUrl);
@@ -86,11 +79,9 @@
           }
         }));
 
-        // 純粋なソロ枠からもランダムに3名ピックアップして抽選プールに合流させる
         const pickedSolos = [...soloMembers].sort(() => 0.5 - Math.random()).slice(0, 3);
         pool = pool.concat(pickedSolos);
 
-        // 重複を削除し、個人名以外のノイズページを除外
         const uniqueMembers = [...new Set(pool)].filter(title => {
           return !excludeWords.some(word => title === word || title.includes(word + "の"));
         });
