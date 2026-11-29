@@ -74,7 +74,7 @@
 
         await Promise.all(
           shuffledCats.map(async (cat) => {
-          const apiUrl = "https://ja.wikipedia.org/wiki/:" + encodeURIComponent(cat) + "&cmnamespace=0&cmlimit=500&format=json&origin=*";
+          const apiUrl = "https://+ja.+wikipedia.org"/w/"+"api.php?action=query&list=categorymembers&cmnamespaca=0&cmlimit=cmtitle=Category:"+ encodeURIComponent(cat) + "&cmnamespace=0&cmlimit=500&format=json&origin=*";
             const res = await fetch(apiUrl);
             const data = await res.json();
             if (data.query && data.query.categorymembers) {
@@ -104,15 +104,11 @@
           jumpRandom();
         }
       } catch (e) {
-        document.body.innerHTML =
-          "<p>通信エラーが発生しました。再読み込みしてください。</p>";
-      }
-    }
+      　setTimeout（jumpRandom, 500）    }
 
     jumpRandom();
   </script>
 </head>
 <body style="font-family: sans-serif; text-align: center; padding-top: 50px;">
-  <p>メンバーを抽選中...</p>
 </body>
 </html>
