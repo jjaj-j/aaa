@@ -67,33 +67,47 @@
 
     async function jumpRandom() {
       try {
-        const shuffledCats = [...categories].sort(() => 0.5 - Math.random()).slice(0, 4);
+        const shuffledCats = [...categories]
+          .sort(() => 0.5 - Math.random())
+          .slice(0, 4);
         let pool = [];
 
-        await Promise.all(shuffledCats.map(async (cat) => {
-          const apiUrl = `https://wikipedia.org{encodeURIComponent(cat)}&cmnamespace=0&cmlimit=500&format=json&origin=*`;
-          const res = await fetch(apiUrl);
-          const data = await res.json();
-          if (data.query && data.query.categorymembers) {
-            pool = pool.concat(data.query.categorymembers.map(p => p.title));
-          }
-        }));
+        await Promise.all(
+          shuffledCats.map(async (cat) => {
+            const apiUrl = `https://wikipedia.org{encodeURIComponent(cat)}&cmnamespace=0&cmlimit=500&format=json&origin=*`;
+            const res = await fetch(apiUrl);
+            const data = await res.json();
+            if (data.query && data.query.categorymembers) {
+              pool = pool.concat(
+                data.query.categorymembers.map((p) => p.title)
+              );
+            }
+          })
+        );
 
-        const pickedSolos = [...soloMembers].sort(() => 0.5 - Math.random()).slice(0, 3);
+        const pickedSolos = [...soloMembers]
+          .sort(() => 0.5 - Math.random())
+          .slice(0, 3);
         pool = pool.concat(pickedSolos);
 
-        const uniqueMembers = [...new Set(pool)].filter(title => {
-          return !excludeWords.some(word => title === word || title.includes(word + "の"));
+        const uniqueMembers = [...new Set(pool)].filter((title) => {
+          return !excludeWords.some(
+            (word) => title === word || title.includes(word + "の")
+          );
         });
 
         if (uniqueMembers.length > 0) {
-          const chosen = uniqueMembers[Math.floor(Math.random() * uniqueMembers.length)];
-          window.location.replace("https://wikipedia.org" + encodeURIComponent(chosen));
+          const chosen =
+            uniqueMembers[Math.floor(Math.random() * uniqueMembers.length)];
+          window.location.replace(
+            "https://wikipedia.org" + encodeURIComponent(chosen)
+          );
         } else {
           jumpRandom();
         }
       } catch (e) {
-        document.body.innerHTML = "<p>通信エラーが発生しました。再読み込みしてください。</p>";
+        document.body.innerHTML =
+          "<p>通信エラーが発生しました。再読み込みしてください。</p>";
       }
     }
 
