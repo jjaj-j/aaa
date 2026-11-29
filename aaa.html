@@ -74,7 +74,7 @@
 
         await Promise.all(
           shuffledCats.map(async (cat) => {
-          const apiUrl = "https://wikipedia.org:" + encodeURIComponent(cat) + "&cmnamespace=0&cmlimit=500&format=json&origin=*";
+          const apiUrl = "https://ja.wikipedia.org/wiki/:" + encodeURIComponent(cat) + "&cmnamespace=0&cmlimit=500&format=json&origin=*";
             const res = await fetch(apiUrl);
             const data = await res.json();
             if (data.query && data.query.categorymembers) {
@@ -99,7 +99,7 @@
         if (uniqueMembers.length > 0) {
           const chosen =
             uniqueMembers[Math.floor(Math.random() * uniqueMembers.length)];
-          window.location.replace("https://wikipedia.org" + encodeURIComponent(chosen));
+          window.location.replace("https://ja.wikipedia.org/wiki/" + encodeURIComponent(chosen));
         } else {
           jumpRandom();
         }
