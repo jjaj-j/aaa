@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<script>
+const cats = [
+  "STARTO_ENTERTAINMENT所属者",
+  "過去のSTARTO_ENTERTAINMENT所属者",
+  "NEWSのメンバー",
+  "SUPER_EIGHTのメンバー",
+  "KAT-TUNのメンバー",
+  "Hey!_Say!_JUMPのメンバー",
+  "Kis-My-Ft2のメンバー",
+  "Timeleszのメンバー",
+  "A.B.C-Zのメンバー",
+  "WEST.のメンバー",
+  "King_&_Princeのメンバー",
+  "SixTONESのメンバー",
+  "Snow_Manのメンバー",
+  "なにわ男子のメンバー",
+  "Travis_Japanのメンバー",
+  "少年忍者のメンバー",
+  "Boys_beのメンバー",
+  "AmBitiousのメンバー",
+  "Lil_かんさいのメンバー"
+];
+
+const soloAndNew = [
+  "20th_Century", "Aぇ!_group", "ACEes", "KEY_TO_LIT", "B&ZAI",
+  "木村拓哉", "堂本光一", "堂本剛", "生田斗真", "風間俊介", "内博貴",
+  "中島健人", "中山優馬", "林翔太", "室龍太",
+  "千井野空翔", "阿達慶", "竹村実悟",
+  "大野智", "櫻井翔", "相葉雅紀", "二宮和也", "松本潤",
+  "中居正広", "稲垣吾郎", "草彅剛", "香取慎吾",
+  "長瀬智也", "森田剛", "三宅健", "岡田准一",
+  "滝沢秀明", "今井翼", "山下智久", "錦戸亮", "手越祐也", "渋谷すばる",
+  "赤西仁", "北山宏光", "平野紫耀", "神宮寺勇太", "岸優太", "岩橋玄樹"
+];
+
+const isCat = Math.random() < 0.7;
+const list = isCat ? cats : soloAndNew;
+const pick = encodeURIComponent(list[Math.floor(Math.random() * list.length)]);
+const path = isCat ? "Special:RandomInCategory/" + pick : pick;
+
+window.top.location.href = "https://wikipedia.org" + path;
+</script>
+</head>
+<body>
+</body>
+</html>
