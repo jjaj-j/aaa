@@ -1,50 +1,115 @@
 <!DOCTYPE html>
-<html>
+<html lang="ja">
 <head>
-<meta charset="utf-8">
-<script>
-const cats = [
-  "STARTO_ENTERTAINMENT所属者",
-  "過去のSTARTO_ENTERTAINMENT所属者",
-  "NEWSのメンバー",
-  "SUPER_EIGHTのメンバー",
-  "KAT-TUNのメンバー",
-  "Hey!_Say!_JUMPのメンバー",
-  "Kis-My-Ft2のメンバー",
-  "Timeleszのメンバー",
-  "A.B.C-Zのメンバー",
-  "WEST.のメンバー",
-  "King_&_Princeのメンバー",
-  "SixTONESのメンバー",
-  "Snow_Manのメンバー",
-  "なにわ男子のメンバー",
-  "Travis_Japanのメンバー",
-  "少年忍者のメンバー",
-  "Boys_beのメンバー",
-  "AmBitiousのメンバー",
-  "Lil_かんさいのメンバー"
-];
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ランダムメンバー表示</title>
+  <script>
+    // 1. 抽選対象のWikipediaカテゴリ一覧（現役・脱退・退所メンバーすべて含む）
+    const categories = [
+      // 歴代デビュー組・グループ（脱退・退所メンバーも各グループカテゴリに含まれる）
+      "ジャニーズのメンバー",
+      "フォーリーブスのメンバー",
+      "シブがき隊のメンバー",
+      "少年隊のメンバー",
+      "男闘呼組のメンバー",
+      "光GENJIのメンバー",
+      "SMAPのメンバー",
+      "TOKIOのメンバー",
+      "V6のメンバー",
+      "KinKi_Kidsのメンバー",
+      "嵐のメンバー",
+      "タッキー&翼のメンバー",
+      "NEWSのメンバー",
+      "SUPER_EIGHTのメンバー",
+      "KAT-TUNのメンバー",
+      "Hey!_Say!_JUMPのメンバー",
+      "Kis-My-Ft2のメンバー",
+      "timeleszのメンバー",
+      "A.B.C-Zのメンバー",
+      "WEST.のメンバー",
+      "King_&_Princeのメンバー",
+      "SixTONESのメンバー",
+      "Snow_Manのメンバー",
+      "なにわ男子のメンバー",
+      "Travis_Japanのメンバー",
+      "Aぇ!_groupのメンバー",
+      "ふぉ〜ゆ〜のメンバー",
+      // ジュニア・関西ジュニア（現役・ユニット所属者中心）
+      "ジャニーズJr.",
+      "関西ジャニーズJr.",
+      "HiHi_Jetsのメンバー",
+      "美_少年のメンバー",
+      "7_MEN_侍のメンバー",
+      "少年忍者のメンバー",
+      "SpeciaLのメンバー",
+      "Go!Go!kidsのメンバー",
+      "Lil_かんさいのメンバー",
+      "Boys_beのメンバー",
+      "AmBitiousのメンバー"
+    ];
 
-const soloAndNew = [
-  "20th_Century", "Aぇ!_group", "ACEes", "KEY_TO_LIT", "B&ZAI",
-  "木村拓哉", "堂本光一", "堂本剛", "生田斗真", "風間俊介", "内博貴",
-  "中島健人", "中山優馬", "林翔太", "室龍太",
-  "千井野空翔", "阿達慶", "竹村実悟",
-  "大野智", "櫻井翔", "相葉雅紀", "二宮和也", "松本潤",
-  "中居正広", "稲垣吾郎", "草彅剛", "香取慎吾",
-  "長瀬智也", "森田剛", "三宅健", "岡田准一",
-  "滝沢秀明", "今井翼", "山下智久", "錦戸亮", "手越祐也", "渋谷すばる",
-  "赤西仁", "北山宏光", "平野紫耀", "神宮寺勇太", "岸優太", "岩橋玄樹"
-];
+    // 2. 上記のグループカテゴリに一切属していない純粋なソロデビュー・俳優組のみ
+    const soloMembers = [
+      "郷ひろみ", "川崎麻世", "田原俊彦", "近藤真彦", "野村義男",
+      "生田斗真", "風間俊介", "長谷川純", "屋良朝幸", "浜中文一",
+      "中山優馬",
+      "室龍太", "今江大地", "松本幸大", "冨岡健翔", "野澤祐樹"
+    ];
 
-const isCat = Math.random() < 0.7;
-const list = isCat ? cats : soloAndNew;
-const pick = encodeURIComponent(list[Math.floor(Math.random() * list.length)]);
-const path = isCat ? "Special:RandomInCategory/" + pick : pick;
+    // 3. グループ名や一覧ページなど、個人ページ以外を弾くための除外ワード
+    const excludeWords = [
+      "一覧", "ディスコグラフィ", "作品", "公演", "コンサート",
+      "SMAP", "TOKIO", "V6", "KinKi Kids", "嵐", "タッキー&翼",
+      "NEWS", "SUPER EIGHT", "関ジャニ∞", "KAT-TUN", "Hey! Say! JUMP",
+      "Kis-My-Ft2", "Sexy Zone", "timelesz", "A.B.C-Z", "ジャニーズWEST", "WEST.",
+      "King & Prince", "SixTONES", "Snow Man", "なにわ男子", "Travis Japan", "Aぇ! group",
+      "少年隊", "男闘呼組", "光GENJI", "シブがき隊", "フォーリーブス", "ジャニーズ",
+      "HiHi Jets", "美 少年", "7 MEN 侍", "少年忍者", "SpeciaL", "Go!Go!kids",
+      "Lil かんさい", "Boys be", "AmBitious", "ジャニーズJr.", "関西ジャニーズJr.",
+      "たのきんトリオ", "NYC", "STARTO ENTERTAINMENT", "ふぉ〜ゆ〜"
+    ];
 
-window.top.location.href = "https://wikipedia.org" + path;
-</script>
+    async function jumpRandom() {
+      try {
+        // カテゴリをランダムに4つピックアップ
+        const shuffledCats = [...categories].sort(() => 0.5 - Math.random()).slice(0, 4);
+        let pool = [];
+
+        // 選んだカテゴリのメンバーを取得
+        await Promise.all(shuffledCats.map(async (cat) => {
+          const apiUrl = `https://wikipedia.org{encodeURIComponent(cat)}&cmnamespace=0&cmlimit=500&format=json&origin=*`;
+          const res = await fetch(apiUrl);
+          const data = await res.json();
+          if (data.query && data.query.categorymembers) {
+            pool = pool.concat(data.query.categorymembers.map(p => p.title));
+          }
+        }));
+
+        // 純粋なソロ枠からもランダムに3名ピックアップして抽選プールに合流させる
+        const pickedSolos = [...soloMembers].sort(() => 0.5 - Math.random()).slice(0, 3);
+        pool = pool.concat(pickedSolos);
+
+        // 重複を削除し、個人名以外のノイズページを除外
+        const uniqueMembers = [...new Set(pool)].filter(title => {
+          return !excludeWords.some(word => title === word || title.includes(word + "の"));
+        });
+
+        if (uniqueMembers.length > 0) {
+          const chosen = uniqueMembers[Math.floor(Math.random() * uniqueMembers.length)];
+          window.location.replace("https://wikipedia.org" + encodeURIComponent(chosen));
+        } else {
+          jumpRandom();
+        }
+      } catch (e) {
+        document.body.innerHTML = "<p>通信エラーが発生しました。再読み込みしてください。</p>";
+      }
+    }
+
+    jumpRandom();
+  </script>
 </head>
-<body>
+<body style="font-family: sans-serif; text-align: center; padding-top: 50px;">
+  <p>メンバーを抽選中...</p>
 </body>
 </html>
