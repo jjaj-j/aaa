@@ -74,7 +74,7 @@
 
         await Promise.all(
           shuffledCats.map(async (cat) => {
-          const apiUrl = "https://+ja.+wikipedia.org"/w/"+"api.php?action=query&list=categorymembers&cmnamespaca=0&cmlimit=cmtitle=Category:"+ encodeURIComponent(cat) + "&cmnamespace=0&cmlimit=500&format=json&origin=*";
+          const apiUrl = "https://ja.wikipedia.org/w/api.php?action=query&list=categorymembers&cmtitle=Category:"+ encodeURIComponent(cat) + "&cmnamespace=0&cmlimit=500&format=json&origin=*";
             const res = await fetch(apiUrl);
             const data = await res.json();
             if (data.query && data.query.categorymembers) {
@@ -104,8 +104,8 @@
           jumpRandom();
         }
       } catch (e) {
-      　setTimeout（jumpRandom, 500）    }
-
+      　setTimeout(jumpRandom, 500);   }
+    }
     jumpRandom();
   </script>
 </head>
